@@ -25,7 +25,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .app-shell { min-height: 100vh; }
 .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; max-width: 1440px; margin: auto; padding: 0 36px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
-.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: white; background: var(--ink); border-radius: 10px 4px 10px 4px; font-weight: 700; }
+.brand-mark { width: 38px; height: 38px; display: block; flex: 0 0 38px; overflow: hidden; background: #eaf4d7; border: 1px solid #d5d6cf; border-radius: 11px 5px 11px 5px; box-shadow: 0 2px 8px rgba(32,34,38,.1); }
+.brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
 .brand strong, .brand small { display: block; }
 .brand strong { font-size: 15px; letter-spacing: .02em; }
 .brand small { font-size: 10px; color: var(--muted); margin-top: 1px; }

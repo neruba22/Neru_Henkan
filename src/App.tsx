@@ -24,7 +24,7 @@ export default function App() {
   const [dirty, setDirty] = useState(false);
   const [notice, setNotice] = useState("");
   const [resultMeta, setResultMeta] = useState<{ rules: number; changes: number } | null>(null);
-  const [downloadType, setDownloadType] = useState<"nani" | "txt">("nani");
+  const [downloadType, setDownloadType] = useState<"nani" | "txt" | "md">("txt");
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function App() {
     if (!file) return;
     setInput(await file.text());
     const extension = file.name.split(".").pop()?.toLowerCase();
-    if (extension === "txt" || extension === "nani") setDownloadType(extension);
+    if (extension === "txt" || extension === "nani" || extension === "md") setDownloadType(extension);
     flash(`${file.name} を読み込みました`);
   };
 
@@ -106,7 +106,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#top" aria-label="Neru Henkan ホーム">
-          <span className="brand-mark" aria-hidden="true">ね</span>
+          <span className="brand-mark" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}icon.jpg`} alt="" /></span>
           <span><strong>Neru Henkan</strong><small>文章変換ツール</small></span>
         </a>
         <div className="privacy-note"><span aria-hidden="true">●</span> 文章は外部に送信されません</div>
@@ -117,7 +117,7 @@ export default function App() {
           <div>
             <p className="eyebrow">LOCAL TEXT PROCESSOR</p>
             <h1>文章を、いつもの形に。</h1>
-            <p>Naninovelの台本や表計算からコピーした文章を、保存した手順でまとめて整えます。</p>
+            <p>メモや台本、一覧表などの文章を、保存した手順でまとめて整えます。</p>
           </div>
           <ol className="flow" aria-label="作業の流れ">
             <li className="active"><b>1</b><span>入力<small>文章を用意</small></span></li>
@@ -132,10 +132,10 @@ export default function App() {
             <div className="panel-heading">
               <div><span className="step">01</span><h2>入力</h2></div>
               <button className="text-button" onClick={() => fileInput.current?.click()}>ファイルを開く</button>
-              <input ref={fileInput} type="file" accept=".nani,.txt,text/plain" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
+              <input ref={fileInput} type="file" accept=".nani,.txt,.md,text/plain,text/markdown" hidden onChange={(event) => loadFile(event.target.files?.[0])} />
             </div>
             <div className="editor-wrap">
-              <textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder={'ここに文章を貼り付けてください\n\n.nani / .txt ファイルも読み込めます'} spellCheck={false} aria-label="変換前の文章" />
+              <textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder={'ここに文章を貼り付けてください\n\n.txt / .md / .nani ファイルも読み込めます'} spellCheck={false} aria-label="変換前の文章" />
               <div className="editor-footer"><span>{formatCount(input)}</span>{input && <button onClick={() => setInput("")}>入力をクリア</button>}</div>
             </div>
           </article>
@@ -211,7 +211,7 @@ export default function App() {
             </div>
             <div className="output-actions">
               <button className="copy-button" disabled={!output} onClick={async () => { await navigator.clipboard.writeText(output); flash("変換結果をコピーしました"); }}>結果をコピー</button>
-              <div className="download-group"><select value={downloadType} onChange={(event) => setDownloadType(event.target.value as "nani" | "txt")} aria-label="保存する形式"><option value="nani">.nani</option><option value="txt">.txt</option></select><button disabled={!output} onClick={download}>ファイルに保存</button></div>
+              <div className="download-group"><select value={downloadType} onChange={(event) => setDownloadType(event.target.value as "nani" | "txt" | "md")} aria-label="保存する形式"><option value="txt">.txt</option><option value="md">.md</option><option value="nani">.nani</option></select><button disabled={!output} onClick={download}>ファイルに保存</button></div>
             </div>
           </article>
         </section>
